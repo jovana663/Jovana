@@ -1,48 +1,67 @@
-README.md
-<!-- glavni naslov -->
-#Računalniški praktikum
-<!-- To je komentar, ki bo na prikazanem Markdownu skrit. 
-     V tem besedilu so v komentarjih napisana navodila za reševanje. Pustite jih v datoteki. -->
 
-<!-- 2. nivojski razdelek -->
-Bližnjice na tipkovnici
+\documentclass[11pt]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[slovene]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\usepackage{csquotes}
+\usepackage{amsmath}
+\usepackage{graphicx}          
+\usepackage{float}             
+\usepackage{amssymb}            
+\usepackage[style=numeric]{biblatex}
+\addbibresource{knjiga.bib}   
+\theoremstyle{definition}
+\newtheorem{definicija}{Definicija} 
+\newtheorem{izrek}{Izrek}
+\newcommand{\F}{\mathcal{F}}
 
-Kopiraj označeno v odložišče: *Ctrl+C (**C**opy)*
-Izreži označeno v odložišče: *Ctrl+X*
-Prilepi vsebino odložišča: *Ctrl+V*
-Razveljavi zadnje dejanje: *Ctrl+Z*
-Ponovi razveljavljeno dejanje: *Ctrl+Y*
-Izberi celotno besedilo: *Ctrl+A*
-- VSCode paleta ukazov: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (🍎 <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>)
-- Skok na začetek vrstice: <kbd>Home</kbd> (🍎 <kbd>Cmd</kbd>+<kbd>←</kbd>)
-- Premik za eno besedo naprej: <kbd>Ctrl</kbd>+<kbd>→</kbd> (🍎 <kbd>Option</kbd>+<kbd>→</kbd>)
-- Brisanje vrstice: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> (🍎 <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>)
-- Pretvorba označenega besedila v velike črke: ukaz _Transform to Uppercase_ v paleti ukazov
-<!-- 2. nivojski razdelek -->
-Koda
+\title{Brownovo gibanje}
+\author{Matej Rojec}
+\date{}
 
-Včasih pride prav značka `kbd` za tipke. Značko uporabimo takole:
+\begin{document}
+\maketitle
+Brownovo gibanje (več v \cite{karatzas1991brownian}) je intuitivno slučajen proces, % Sklic na knjigo
+ki predstavlja naključno gibanje delcev v mediju.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{PerrinPlot2.pdf}
+    \caption{Reprodukcija slike iz Jean Baptiste Perrin, \emph{Mouvement brownien et réalité moléculaire}, Ann. de Chimie et de Physique (VIII) 18, 5-114, 1909}
+\end{figure}
+    % Slika: PerrinPlot2.pdf, velikost scale=0.3
+    % Napis pod sliko: 
+    % Reprodukcija slike iz Jean Baptiste Perrin, \emph{Mouvement brownien et réalité moléculaire}, Ann. de Chimie et de Physique (VIII) 18, 5-114, 1909
 
-<!-- začetek bloka kode -->
-```
-<kbd>Ctrl</kbd>
-```
-<!-- konec bloka kode -->
+    % Začetek definicije
+\begin{definicija}
+    \emph{Standardno Brownovo gibanje} \(\{B_t\}_{t \geq 0}\) je slučajen proces z naslednjimi lastnostmi: 
+    \begin{enumerate}
+        \item \(B_0 = 0\).        
+        \item Prirastki \(B_{t_n} - B_{t_{n-1}}, B_{t_{n-1}} - B_{t_{n-2}}, \ldots, B_{t_2} - B_{t_1}, B_{t_1} - B_{t_0}\) so neodvisne slučajne spremenljivke, za vsak \(t_0 \leq t_1 \leq \cdots \leq t_{n-1} \leq t_n\).
+        \item Za vsak \(t \geq 0\) in \(h > 0\) velja \(B_{t+h} - B_t \sim \mathcal{N}(0, h)\).
+        \item funkcija \(t \mapsto B_t\) je zvezna skoraj gotovo.
+        \end{enumerate}
+    \end{definicija} 
+        % Konec definicije
+    
+    Preden zapišemo izrek, definirajmo še pojem časa ustavljanja.
+    
+    % Začetek definicije
+\begin{definicija}
+    Slučajna spremenljivka \(\tau\) na verjetnostnem prostoru \((\Omega, \F, P)\) z vrednostmi v \(\mathbb{R^+}\) je \emph{čas ustavljanja} glede na filtracijo \((\F_t)_{t \in T}\), če velja: \(\forall t \in T : \{\tau \leq t\} \in \F_t\).
+\end{definicija}
 
-<!-- 2. nivojski razdelek -->
-Domača naloga
-
-<!-- Spodnji seznam bo pripravil seznam nalog. Na GitHubu bodo lepo vidna potrditvena polja, 
-     VSCode pa bo prikazal samo oglate oklepaje. Ko nalogo opravite, si to lahko zabeležite tako,
-     da spremenite [ ] v [x]. -->
-- [x] Izberite si še tri bližnjice, ki jih še ne uporabljate redno, in se jih naučite. 
-      Dodajte jih v prvi razdelek tega dokumenta.
-
-<!-- 2. nivojski razdelek -->
-Uporabne povezave
-
-1. [FMF učilnica](https://ucilnica.fmf.uni-lj.si/)
-2. [Računalniški sistemi, storitve in oprema za študente](https://ucilnica.fmf.uni-lj.si/mod/page/view.php?id=51619)
-3. [Zapiski in vaje za Računalniški praktikum](https://racunalniski-praktikum.github.io/)
-4. [Dokumentacija za Markdown na GitHubu](https://docs.github.com/en/get-started/writing-on-github/5getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
-5. [Urnik FMF](https://urnik.fmf.uni-lj.si/)
+    Zdaj lahko zapišemo izrek \ref{thm:stopped_brownian}. % Sklic na izrek z oznako thm:stopped_brownian
+    
+    % Začetek izreka
+\begin{izrek}\label{thm:stopped_brownian}
+    \emph{Naj bo \((B_t)_{t \geq 0}\) (standardno) Brownovo gibanje, \(\tau\) čas ustavljanja glede na \((\F_t)_{t \geq 0}\) in naj velja \(P[\tau < \infty] = 1\). Potem je tudi proces:
+    \[
+    \hat{B} := \{B_{\tau+t} - B_\tau \mid t \geq 0\}
+    \]
+    (standardno) Brownovo gibanje in neodvisen od \(\F_\tau\)}.
+\end{izrek}
+    % Konec izreka
+    \printbibliography
+\end{document}
